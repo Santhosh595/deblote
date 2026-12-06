@@ -5,11 +5,11 @@
 # if git is absent), then runs the Quick clean. No downloads from anywhere
 # except winget / python.org / github.com.
 #
-# Paste into PowerShell (Win+X -> Terminal):
-#   irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex
-# In cmd.exe or the Run box (Win+R), `irm` does not exist — use this instead:
+# Paste into cmd.exe, PowerShell, or the Win+R Run box — all three work:
 #   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex"
-# Or locally (double-click deblote.cmd, or):  .\install.ps1
+# Do NOT paste bare `irm ... | iex` into cmd.exe: irm is PowerShell-only and
+# cmd reports "not recognized as an internal or external command".
+# Or double-click deblote.cmd (same line, in a file). Locally:  .\install.ps1
 #
 # Security note: this script ONLY:
 #   1. checks/installs Python 3.12 (winget, else python.org official installer)

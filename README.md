@@ -22,20 +22,15 @@ Temp & cache gone · Bloatware removed · Services tuned · Startup faster
 
 ## ⚡ Quick Start — One Line
 
-**Universal paste line — works in PowerShell, cmd.exe, and the Win+R Run box:**
+**Paste this — works in cmd.exe, PowerShell, and the Win+R Run box:**
 
-```powershell
+```cmd
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex"
 ```
 
-Already in PowerShell? The short form works too:
+> ⚠️ **Why not just `irm ... | iex`?** `irm` is a *PowerShell-only* command. Pasting it into **cmd.exe** gives "`irm` is not recognized as an internal or external command" — that's the #1 install failure. The line above starts PowerShell for you, so it works from anywhere. (If you're already inside PowerShell, the short `irm ... | iex` form also works.)
 
-```powershell
-irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex
-```
-
-> ⚠️ **Getting "`irm` is not recognized as an internal or external command"?**
-> You pasted into **cmd.exe** (or the Run box) — `irm` is a *PowerShell* command, cmd doesn't have it. Use the universal line above, or double-click **`deblote.cmd`**. Same fix, no typing.
+**No typing at all?** Download [`deblote.cmd`](https://raw.githubusercontent.com/Santhosh595/deblote/main/deblote.cmd), double-click it, done. It's the same line in a file.
 
 **That's it.** On a completely fresh Windows, Deblote will:
 
@@ -212,7 +207,7 @@ All tests pass in CI on `windows-latest` — see the badge at the top.
 | File | What |
 |------|------|
 | `install.ps1` | One-line bootstrapper — Python check/install, repo download (git or zip), auto Quick clean |
-| `deblote.cmd` | Double-click / cmd-safe launcher (fixes "irm is not a command") |
+| `deblote.cmd` | Download + double-click launcher — the paste-free install (no cmd/PowerShell knowledge needed) |
 | `deblote.py` | **The cleaner** — Quick + Full, DISM/SFC, schedulers, disk health |
 | `clean.ps1` | PowerShell-only version (no Python needed) |
 | `restore.ps1` | Undo a Full clean — restore services, power plan, hibernation, tasks |

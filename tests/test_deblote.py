@@ -92,6 +92,16 @@ class TestDeblote(unittest.TestCase):
         self.assertIn("Get-RealPython", text)
         self.assertIn("Expand-Archive", text)  # zip fallback when git missing
 
+    def test_cmd_paste_line_is_the_documented_one(self):
+        # The #1 install failure: users paste bare `irm ... | iex` into
+        # cmd.exe, where irm doesn't exist. The universal line must be
+        # what README/install.ps1/deblote.cmd all tell people to paste.
+        root = Path(__file__).resolve().parent.parent
+        universal = 'powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex"'
+        for name in ("README.md", "install.ps1", "deblote.cmd"):
+            text = (root / name).read_text(encoding="utf-8")
+            self.assertIn(universal, text, f"{name} must document the cmd-safe line")
+
     def test_human(self):
         self.assertEqual(human(500), "500 B")
         self.assertIn("KB", human(2048))

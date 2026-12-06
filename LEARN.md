@@ -8,8 +8,12 @@ Windows cleaner/optimizer. Quick mode (temp/cache, auto) vs Full mode (bloatware
 
 ## 5-minute quickstart
 
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex"
+```
+(Paste into cmd, PowerShell, or Win+R — bare `irm ...` fails in cmd: it's PowerShell-only.)
+
 ```powershell
-irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex
 # or locally, anywhere (Linux too, for tests):
 git clone https://github.com/Santhosh595/deblote && cd deblote
 python deblote.py --simulate /tmp/deblote-test            # preview only
