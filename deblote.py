@@ -1,8 +1,9 @@
 """Deblote — safe Windows cleaner & optimizer (v3).
 
-Quick: temp/cache + DNS flush. Auto-runs.
+Quick: temp/cache + DNS flush. Auto-runs (install.ps1 runs --quick --clean).
 Full: Quick PLUS Windows.old, bloatware, services, hibernation, power plan,
-DISM/SFC repair. REQUIRES typing YES — human approval gate.
+DISM/SFC repair. REQUIRES typing YES unless --yes is passed explicitly —
+the human approval gate is the safety feature; --yes is opt-in only.
 Extras (Full): reboot-and-clean scheduling, monthly auto-clean, disk-health
 chkdsk, one-click restore.ps1. All undo commands in deblote-log.json.
 """
@@ -406,6 +407,8 @@ def main() -> int:
     g.add_argument("--quick", action="store_true", help="temp/cache clean (default, auto)")
     g.add_argument("--full", action="store_true", help="FULL cleanup — requires typing YES")
     ap.add_argument("--clean", action="store_true", help="actually delete (default: preview)")
+    ap.add_argument("--yes", action="store_true",
+                    help="skip the typed-YES gate for --full (only when YOU pass it explicitly)")
     ap.add_argument("--no-restore-point", action="store_true")
     ap.add_argument("--simulate", type=str, metavar="DIR", help="test mode under DIR")
     ap.add_argument("--report", type=str, nargs="?", const="deblote-log.json")
@@ -417,7 +420,7 @@ def main() -> int:
     report = Report(when=datetime.now(timezone.utc).isoformat(), mode=mode, dry_run=dry)
 
     # Human approval gate for FULL mode
-    if mode == "full" and args.clean and not args.simulate:
+    if mode == "full" and args.clean and not args.simulate and not args.yes:
         print("\n⚠ FULL mode removes bloatware, disables services, turns off hibernation.")
         print("A restore point will be created first. Type YES to continue: ", end="")
         if input().strip().upper() != "YES":

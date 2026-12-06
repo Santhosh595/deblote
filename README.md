@@ -22,20 +22,31 @@ Temp & cache gone · Bloatware removed · Services tuned · Startup faster
 
 ## ⚡ Quick Start — One Line
 
-Open **PowerShell** (Win + X → Terminal) and paste:
+**Universal paste line — works in PowerShell, cmd.exe, and the Win+R Run box:**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex"
+```
+
+Already in PowerShell? The short form works too:
 
 ```powershell
 irm https://raw.githubusercontent.com/Santhosh595/deblote/main/install.ps1 | iex
 ```
 
-**That's it.** Deblote will:
+> ⚠️ **Getting "`irm` is not recognized as an internal or external command"?**
+> You pasted into **cmd.exe** (or the Run box) — `irm` is a *PowerShell* command, cmd doesn't have it. Use the universal line above, or double-click **`deblote.cmd`**. Same fix, no typing.
 
-1. ✅ Check for **Git** → install via `winget` if missing
-2. ✅ Check for **Python** → install if missing
-3. ✅ Clone this repo → `C:\Users\<you>\deblote`
-4. ✅ Run a **Quick preview** — nothing deleted until you say so
+**That's it.** On a completely fresh Windows, Deblote will:
 
-> 🔒 **No hidden stuff.** `install.ps1` is ~70 lines. Read it in 2 minutes. The only URL it touches is GitHub.
+1. ✅ Ask once for **Administrator** (UAC prompt — click Yes; the installer re-opens elevated on its own)
+2. ✅ Install **Python 3.12** if a real one isn't there (via `winget`, else the official python.org installer — the fake Store stub on fresh Windows is detected and replaced)
+3. ✅ Download this repo → `C:\Users\<you>\deblote` (git clone, or the GitHub zip if git is absent)
+4. ✅ Run the **Quick clean automatically** — restore point first, temp/cache only, user folders never touched
+
+After that, Full mode is one command away (`python deblote.py --full --clean`, asks you to type `YES`).
+
+> 🔒 **No hidden stuff.** `install.ps1` is ~180 lines. Read it in 2 minutes. URLs it touches: github.com / raw.githubusercontent.com (this repo) and python.org (only if Python is missing).
 
 ---
 
@@ -178,7 +189,8 @@ Changed your mind? One click puts it back:
 |------|-------|
 | Windows 10 / 11 | 64-bit |
 | PowerShell 5.1+ | Built-in, no install needed |
-| Git + Python | **Auto-installed by `install.ps1`** if missing (via `winget`) |
+| Python 3.11+ | **Auto-installed by `install.ps1`** if missing (via `winget`, else python.org) |
+| Git | Optional — zip download used if absent |
 | Administrator | Only for Full mode — installer self-elevates if needed |
 
 ---
@@ -199,7 +211,8 @@ All tests pass in CI on `windows-latest` — see the badge at the top.
 
 | File | What |
 |------|------|
-| `install.ps1` | One-line bootstrapper — Git + Python check/install, clone, run |
+| `install.ps1` | One-line bootstrapper — Python check/install, repo download (git or zip), auto Quick clean |
+| `deblote.cmd` | Double-click / cmd-safe launcher (fixes "irm is not a command") |
 | `deblote.py` | **The cleaner** — Quick + Full, DISM/SFC, schedulers, disk health |
 | `clean.ps1` | PowerShell-only version (no Python needed) |
 | `restore.ps1` | Undo a Full clean — restore services, power plan, hibernation, tasks |

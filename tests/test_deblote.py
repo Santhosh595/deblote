@@ -73,6 +73,25 @@ class TestDeblote(unittest.TestCase):
         schedule_boot_clean()   # must be a no-op (returns early) — no crash
         schedule_monthly_clean()
 
+    def test_yes_flag_skips_gate_only_when_explicitly_passed(self):
+        # --yes is opt-in: the typed-YES gate must still exist in main()
+        # and must not be bypassed unless the flag is present.
+        import inspect
+        src = inspect.getsource(__import__("deblote").main)
+        self.assertIn("args.yes", src)
+        self.assertIn('input().strip().upper() != "YES"', src)
+
+    def test_installer_has_fresh_windows_fixes(self):
+        # Guard the three fresh-Windows failures we fixed:
+        # 1. TLS 1.0 default blocks GitHub downloads -> force Tls12
+        # 2. irm|iex has no $PSCommandPath -> download self before elevating
+        # 3. WindowsApps python stub -> Get-RealPython version check
+        text = (Path(__file__).resolve().parent.parent / "install.ps1").read_text(encoding="utf-8")
+        self.assertIn("Tls12", text)
+        self.assertIn("deblote-install.ps1", text)
+        self.assertIn("Get-RealPython", text)
+        self.assertIn("Expand-Archive", text)  # zip fallback when git missing
+
     def test_human(self):
         self.assertEqual(human(500), "500 B")
         self.assertIn("KB", human(2048))

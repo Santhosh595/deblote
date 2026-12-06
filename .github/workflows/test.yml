@@ -10,6 +10,17 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: PowerShell syntax check (install/clean/restore)
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in @("install.ps1","clean.ps1","restore.ps1")) {
+            $tok = $null; $err = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD/$f", [ref]$tok, [ref]$err)
+            if ($err -and $err.Count -gt 0) { $bad++; Write-Host "FAIL $f"; $err | ForEach-Object { Write-Host "  $($_.Extent.StartLineNumber): $($_.Message)" } }
+            else { Write-Host "OK   $f" }
+          }
+          if ($bad -gt 0) { exit 1 }
       - name: Simulate clean (fake tree)
         run: python deblote.py --simulate ./deblote-test --clean
       - name: Quick preview (dry-run, no delete)
